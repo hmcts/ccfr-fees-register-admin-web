@@ -1,5 +1,5 @@
 import * as path from 'path'
-import * as i18next from 'i18next'
+import { createInstance } from 'i18next'
 import * as postProcessor from 'i18next-sprintf-postprocessor'
 import * as middleware from 'i18next-http-middleware'
 import * as express from 'express'
@@ -12,6 +12,7 @@ const Backend = require('./backend')
 export default class I18Next {
 
   static enableFor (app: express.Express) {
+    const i18next = createInstance()
     i18next
       .use(Backend)
       .use(postProcessor)
@@ -26,7 +27,7 @@ export default class I18Next {
           lookupCookie: 'lang',
           caches: ['cookie']
         },
-        whitelist: ['en', 'cy'],
+        supportedLngs: ['en', 'cy'],
         fallbackLng: 'en',
         nsSeparator: false,
         keySeparator: false
