@@ -13,7 +13,7 @@ export default class I18Next {
 
   static enableFor (app: express.Express) {
     const i18next = createInstance()
-    i18next
+    void i18next
       .use(Backend)
       .use(postProcessor)
       .use(middleware.LanguageDetector)
