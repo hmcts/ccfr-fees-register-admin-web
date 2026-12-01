@@ -504,13 +504,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:~7.28.0":
-  version: 7.28.2
-  resolution: "@babel/runtime@npm:7.28.2"
-  checksum: 10/a0965fbdd6aaa40709290923bbe05e1c4314021f0cef608eb1d69f04f717c41829e50a53d79c4a0f461512b4be9b3c0190dc19387b219bcdaacdd793b2fe1b8a
-  languageName: node
-  linkType: hard
-
 "@babel/template@npm:^7.22.15, @babel/template@npm:^7.24.0":
   version: 7.24.0
   resolution: "@babel/template@npm:7.24.0"
@@ -1322,22 +1315,6 @@ __metadata:
     "@types/express-serve-static-core": "npm:*"
     "@types/serve-static": "npm:*"
   checksum: 10/429d5690c4e48a7f7e3cf346ed1c6c8a9106152be0eeb465bdadf4f30982afb9fc02cc0d3b106f9e1b6f031c6a7a027be945a36cbf395aeb9ebd6738cd84ead4
-  languageName: node
-  linkType: hard
-
-"@types/i18next-sprintf-postprocessor@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@types/i18next-sprintf-postprocessor@npm:0.2.0"
-  dependencies:
-    i18next: "npm:>=17.0.11"
-  checksum: 10/9413eebfcf8582edc57db3c9fa7f12b1f3c52713a996e5a129f1bd74f12e62ad5c74e8b83de8b7d2c076796d87e3ecf93833e45d8b6e18c5f1cce9b15bf625b2
-  languageName: node
-  linkType: hard
-
-"@types/i18next@npm:^8.4.4":
-  version: 8.4.6
-  resolution: "@types/i18next@npm:8.4.6"
-  checksum: 10/877bd16cbe519ee2ddea952b860300808596e13f020b9d6ed55b8d26eb4ccc58e662f1aa3141e288ccd84b563bdf5a7d5726405671b6ae5fcd244f6e3e372399
   languageName: node
   linkType: hard
 
@@ -4172,8 +4149,6 @@ __metadata:
     "@types/config": "npm:^0.0.35"
     "@types/csurf": "npm:^1.9.33"
     "@types/express": "npm:^4.0.35"
-    "@types/i18next": "npm:^8.4.4"
-    "@types/i18next-sprintf-postprocessor": "npm:^0.2.0"
     "@types/lodash": "npm:^4.14.202"
     "@types/mocha": "npm:*"
     "@types/nock": "npm:^10.0.0"
@@ -4215,7 +4190,7 @@ __metadata:
     helmet: "npm:^8.3.0"
     http-status-codes: "npm:^1.1.6"
     husky: "npm:^2.0.0"
-    i18next: "npm:^12.0.0"
+    i18next: "npm:27.2.9"
     i18next-http-middleware: "npm:^3.9.7"
     i18next-sprintf-postprocessor: "npm:^0.2.0"
     is-undefined: "npm:^1.0.8"
@@ -5403,19 +5378,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:>=17.0.11":
-  version: 19.3.1
-  resolution: "i18next@npm:19.3.1"
-  dependencies:
-    "@babel/runtime": "npm:^7.3.1"
-  checksum: 10/f99121fba95eaa71653ef2282f9f94924520bd5b72e762bab3031106425678155a83eb94f0e89bd62757d51a8d81b0ed7b4b50c750382ad3ab9b05c87cb248e0
-  languageName: node
-  linkType: hard
-
-"i18next@npm:^12.0.0":
-  version: 12.1.0
-  resolution: "i18next@npm:12.1.0"
-  checksum: 10/daefaa5d85283b1535bacf504d47eb8774344f020a6808619d46972f9b262eaf15ebd1b89bba32e49b23d13510009f4973918646a940ce7b9e0f81d66cef072b
+"i18next@npm:27.2.9":
+  version: 27.2.9
+  resolution: "i18next@npm:27.2.9"
+  peerDependencies:
+    typescript: ^5 || ^6 || ^7
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10/43b85c209d579b3edb1512c04002542f494fef2ab99f329f7b839a1aa22be461a7904fd317b1006284f435c41510f88c2e1c116da96f15fc567e6e31b5643468
   languageName: node
   linkType: hard
 
