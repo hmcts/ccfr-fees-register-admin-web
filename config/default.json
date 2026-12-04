@@ -24,7 +24,7 @@
     "frontendUrl": "https://localhost:4200/"
   },
   "appInsights": {
-    "instrumentationKey": "some-key",
+    "instrumentationKey": "APPINSIGHTS_INSTRUMENTATIONKEY",
     "roleName": "fees-register-admin"
   }
 }

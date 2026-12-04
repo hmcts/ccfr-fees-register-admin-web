@@ -12,7 +12,7 @@ services:
     container_name: fees-register-admin-web
     environment:
       - FEES_CLIENT_ID=fees_admin_frontend
-      - FEES_CLIENT_SECRET=FIND_ME_ON_VAULT_OR_AZURE
+      - FEES_CLIENT_SECRET=${FIND_ME_ON_VAULT_OR_AZURE}
       - FEES_URL=http://fees-api:8080
       - IDAM_API_URL=https://preprod-idamapi.reform.hmcts.net:3511
       - IDAM_AUTHENTICATION_WEB_URL=https://idam.preprod.ccidam.reform.hmcts.net
@@ -31,8 +31,8 @@ services:
     container_name: fees-api
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://fees-database:5432/fees_register
-      - SPRING_DATASOURCE_USERNAME=fees_register
-      - SPRING_DATASOURCE_PASSWORD=fees_register
+      - SPRING_DATASOURCE_USERNAME=${FEES_REGISTER}
+      - SPRING_DATASOURCE_PASSWORD=${FEES_REGISTER}
       - AUTH_IDAM_CLIENT_BASEURL=https://idam-test.dev.ccidam.reform.hmcts.net
     ports:
      - 8182:8080
@@ -43,9 +43,9 @@ services:
     container_name: fees-database
     image: postgres:11-alpine
     environment:
-      - POSTGRES_USER=fees_register
-      - POSTGRES_PASSWORD=fees_register
-      - POSTGRES_DB=fees_register
+      - POSTGRES_USER=${FEES_REGISTER}
+      - POSTGRES_PASSWORD=${FEES_REGISTER}
+      - POSTGRES_DB=${FEES_REGISTER}
     ports:
       - 5182:5432
     volumes:
