@@ -217,7 +217,7 @@
     "path-to-regexp": "^0.1.10",
     "send": "^0.19.0",
     "cookie": "^0.7.0",
-    "cross-spawn": "7.1.0",
+    "cross-spawn": "7.1.1",
     "jws": "4.0.1",
     "diff": "5.2.2",
     "ip-address": "10.7.4",
