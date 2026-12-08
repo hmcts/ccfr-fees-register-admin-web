@@ -1,4 +1,4 @@
-import { TranslationOptions } from 'i18next'
+import { TOptions } from 'i18next'
 import * as path from 'path'
 import * as express from 'express'
 import * as nunjucks from 'nunjucks'
@@ -43,6 +43,8 @@ export default class Nunjucks {
     nunjucksEnv.addGlobal('development', this.developmentMode)
     nunjucksEnv.addGlobal('asset_version', packageDotJson.version)
     nunjucksEnv.addGlobal('t', (key: string, options?: TranslationOptions): string => this.i18next.t(key, options))
+    nunjucksEnv.addGlobal('govuk_template_version', packageDotJson.dependencies.govuk_template_jinja)
+    nunjucksEnv.addGlobal('t', (key: string, options?: TOptions): string => this.i18next.t(key, options))
     nunjucksEnv.addFilter('date', dateFilter)
     nunjucksEnv.addFilter('numeral', numeralFilter)
     nunjucksEnv.addGlobal('hasApprovedVersion', (ar: Array<FeeVersionDto>): boolean => {
