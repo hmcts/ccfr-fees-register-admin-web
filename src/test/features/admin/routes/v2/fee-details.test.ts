@@ -30,28 +30,32 @@ describe('All fees list page', () => {
     })
   })
   describe('on POST', () => {
-    it('should submit fee version', async () => {
+    it('should use the validated fee code when redirecting after submission', async () => {
       feesServiceMock.resolveApprove('FEE002', 1, 'submit')
       feesServiceMock.resolveGetFees()
       await request(app)
         .post(AdminPaths.feeDetailsViewPagev2.uri)
+        .query({ 'feeCode': 'https://evil.example' })
         .send({
           'feeCode': 'FEE002', 'version': 1, 'action': 'submit'
         })
         .set('Cookie', `${cookieName}=JWT`)
         .expect(302)
+        .expect('Location', '/admin/v2/approval-request-confirmation?feeCode=FEE002')
     })
 
-    it('should approve fee version', async () => {
+    it('should use the validated fee code when redirecting after approval', async () => {
       feesServiceMock.resolveApprove('FEE002', 1, 'approve')
       feesServiceMock.resolveGetFees()
       await request(app)
         .post(AdminPaths.feeDetailsViewPagev2.uri)
+        .query({ 'feeCode': 'https://evil.example' })
         .send({
           'feeCode': 'FEE002', 'version': 1, 'action': 'approve'
         })
         .set('Cookie', `${cookieName}=JWT`)
         .expect(302)
+        .expect('Location', '/admin/v2/approval-confirmation?feeCode=FEE002')
     })
   })
 })
