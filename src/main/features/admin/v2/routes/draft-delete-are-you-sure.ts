@@ -25,6 +25,6 @@ export default express.Router()
     validateFeeParams([{ source: 'body', name: 'feeCode', required: true }, { source: 'body', name: 'version', required: true }]),
     (req: express.Request, res: express.Response, next: express.NextFunction) => {
       Renderer.executeAction(res.locals.user, req.body.feeCode, req.body.version)
-        .then(() => res.redirect(`/admin/v2/draft-deleted-confirmation?feeCode=${req.query.feeCode}`))
+        .then(() => res.redirect(`/admin/v2/draft-deleted-confirmation?feeCode=${encodeURIComponent(req.body.feeCode)}`))
         .catch(next)
     })
