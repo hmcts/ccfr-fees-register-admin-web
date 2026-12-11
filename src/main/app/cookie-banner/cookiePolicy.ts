@@ -8,6 +8,7 @@ export class CookiePolicy {
       { name: 'fee-register-admin-web-cookie-preferences', cat: Category.SECURITY, purpose: 'Used tostore application preferences', expires: '1 year' },
       { name: '_csrf', cat: Category.SECURITY, purpose: 'Helps protect against forgery', expires: 'When session ends' },
       { name: '__auth-token', cat: Category.SECURITY, purpose: 'Identifies you to the service', expires: 'When you close your browser' },
+      { name: '__id-token', cat: Category.SECURITY, purpose: 'Supports your authentication with the service', expires: 'When you close your browser' },
       { name: 'lang', cat: Category.SECURITY, purpose: 'Identifies application language', expires: '1 year'},
       { name: 'dtCookie', cat: Category.DYNATRACE, purpose: 'Tracks a visit across multiple request', expires: 'When session ends' },
       {
