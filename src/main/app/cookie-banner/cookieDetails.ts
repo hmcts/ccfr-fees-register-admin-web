@@ -58,6 +58,7 @@ export class CookieDetails {
       { name: 'ARRAfinnity', cat: Category.SECURE, purpose: 'Protects your session from tampering', expires: 'When session ends' },
       { name: '_csrf', cat: Category.SECURE, purpose: 'Helps protect against forgery', expires: 'When session ends' },
       { name: '__auth-token', cat: Category.AUTHTOKEN, purpose: 'Identifies you to the service', expires: 'When you close your browser' },
+      { name: '__id-token', cat: Category.AUTHTOKEN, purpose: 'Supports your authentication with the service', expires: 'When you close your browser' },
       {
         name: 'TS01842b02', cat: Category.SECURE1,
         purpose: 'Protects your session from tampering', expires: 'When you close your browser'

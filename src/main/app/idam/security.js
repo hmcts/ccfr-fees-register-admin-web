@@ -6,9 +6,11 @@ const URL = require("url");
 const {v4: uuidV4} = require('uuid');
 
 const SECURITY_COOKIE = '__auth-token';
+const ID_TOKEN_COOKIE = '__id-token';
 const REDIRECT_COOKIE = '__redirect';
 
 const ACCESS_TOKEN_OAUTH2 = 'access_token';
+const ID_TOKEN_OAUTH2 = 'id_token';
 
 const REDIRECT = '/';
 
@@ -94,13 +96,13 @@ function getUserDetails(self, securityCookie) {
     .set('Authorization', "Bearer " + securityCookie);
 }
 
-function storeCookie(req, res, token) {
+function storeCookie(req, res, token, cookieName) {
   req.authToken = token;
 
   if (req.protocol === "https") { /* SECURE */
-    res.cookie(SECURITY_COOKIE, req.authToken, {secure: true, httpOnly: true});
+    res.cookie(cookieName, token, {secure: true, httpOnly: true});
   } else {
-    res.cookie(SECURITY_COOKIE, req.authToken, {httpOnly: true});
+    res.cookie(cookieName, token, {httpOnly: true});
   }
 }
 
@@ -121,6 +123,7 @@ Security.prototype.logout = function () {
   return function (req, res, next) {
     var token = req.cookies[SECURITY_COOKIE];
     res.clearCookie(SECURITY_COOKIE);
+    res.clearCookie(ID_TOKEN_COOKIE);
     res.clearCookie(REDIRECT_COOKIE);
     res.clearCookie(ACCESS_TOKEN_OAUTH2);
 
@@ -136,6 +139,7 @@ Security.prototype.logout = function () {
       postLogoutRedirectUri = 'http://' + req.get('host') + '/';
     }
     logoutUrl.query.post_logout_redirect_uri = postLogoutRedirectUri;
+    logoutUrl.query.id_token_hint = req.cookies[ID_TOKEN_COOKIE];
 
     res.redirect(logoutUrl.format());
   }
@@ -314,6 +318,7 @@ Security.prototype.OAuth2CallbackEndpoint = function () {
 
     /* We clear any potential existing sessions first, as we want to start over even if we deny access */
     res.clearCookie(SECURITY_COOKIE);
+    res.clearCookie(ID_TOKEN_COOKIE);
 
     /* We check that our stored state matches the requested one */
     var redirectInfo = getRedirectCookie(req);
@@ -344,7 +349,8 @@ Security.prototype.OAuth2CallbackEndpoint = function () {
       }
 
       /* We store it in a session cookie */
-      storeCookie(req, res, response.body[ACCESS_TOKEN_OAUTH2]);
+      storeCookie(req, res, response.body[ACCESS_TOKEN_OAUTH2], SECURITY_COOKIE);
+      storeCookie(req, res, response.body[ID_TOKEN_OAUTH2], ID_TOKEN_COOKIE);
 
       /* We delete redirect cookie */
       res.clearCookie(REDIRECT_COOKIE);
