@@ -6,6 +6,35 @@ $govuk-images-path: $path;
 
 @import 'govuk-frontend/dist/govuk/index';
 
+// Header: service name on the left, signed-in user and Sign out on the right
+.fee-header__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: govuk-spacing(4);
+}
+
+.fee-header__account {
+  @include govuk-font($size: 16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: govuk-spacing(3);
+  padding-bottom: govuk-spacing(2);
+
+  @include govuk-media-query($from: tablet) {
+    padding-bottom: 0;
+  }
+}
+
+// Service navigation: Reference Data (last item) sits on the right, as in the pre-v6 header
+.fee-service-navigation .govuk-service-navigation__item:last-child {
+  @include govuk-media-query($from: tablet) {
+    margin-left: auto;
+  }
+}
+
 // Custom markup (fee details lists, tab lists, data table cells) inherits the GOV.UK font from here
 body {
   @include govuk-font($size: 19);
