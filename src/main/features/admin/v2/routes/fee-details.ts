@@ -38,9 +38,9 @@ export default express.Router()
       Renderer.executeAction(res.locals.user, req.body.action, req.body.feeCode, req.body.version)
         .then(() => {
           if (req.body.action === 'approve') {
-            res.redirect(`/admin/v2/approval-confirmation?feeCode=${req.query.feeCode}`)
+            res.redirect(`/admin/v2/approval-confirmation?feeCode=${encodeURIComponent(req.body.feeCode)}`)
           } else if (req.body.action === 'submit') {
-            res.redirect(`/admin/v2/approval-request-confirmation?feeCode=${req.query.feeCode}`)
+            res.redirect(`/admin/v2/approval-request-confirmation?feeCode=${encodeURIComponent(req.body.feeCode)}`)
           }
         })
         .catch(next)

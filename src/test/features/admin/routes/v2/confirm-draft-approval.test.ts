@@ -30,16 +30,18 @@ describe('Rejected by Approver fees list page', () => {
     })
   })
   describe('on POST', () => {
-    it('should submit fee version', async () => {
+    it('should use the validated fee code when redirecting after submission', async () => {
       feesServiceMock.resolveApprove('FEE002', 1, 'submit')
       feesServiceMock.resolveGetFees()
       await request(app)
         .post(AdminPaths.confirmDraftApprovalV2.uri)
+        .query({ 'feeCode': 'https://evil.example' })
         .send({
           'feeCode': 'FEE002', 'version': 1, 'action': 'submit'
         })
         .set('Cookie', `${cookieName}=JWT`)
         .expect(302)
+        .expect('Location', '/admin/v2/approval-request-confirmation?feeCode=FEE002')
     })
 
   })
