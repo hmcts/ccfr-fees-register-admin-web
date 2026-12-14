@@ -77,5 +77,18 @@ describe('Fee request parameter validation (ITHC DoS remediation)', () => {
         .set('Cookie', `${cookieName}=JWT`)
         .expect(302)
     })
+
+    it('should use the validated fee code when redirecting after deleting a draft', async () => {
+      feesServiceMock.resolveDeleteFeeVersion('FEE002', 1)
+      idamServiceMock.resolveRetrieveUserFor(1, 'admin', 'admin')
+
+      await request(app)
+        .post(AdminPaths.draftDeleteAreYouSureV2.uri)
+        .query({ 'feeCode': 'https://evil.example' })
+        .send({ 'feeCode': 'FEE002', 'version': 1 })
+        .set('Cookie', `${cookieName}=JWT`)
+        .expect(302)
+        .expect('Location', '/admin/v2/draft-deleted-confirmation?feeCode=FEE002')
+    })
   })
 })
