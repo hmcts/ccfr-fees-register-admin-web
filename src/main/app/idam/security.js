@@ -97,8 +97,6 @@ function getUserDetails(self, securityCookie) {
 }
 
 function storeCookie(req, res, token, cookieName) {
-  req.authToken = token;
-
   if (req.protocol === "https") { /* SECURE */
     res.cookie(cookieName, token, {secure: true, httpOnly: true});
   } else {
