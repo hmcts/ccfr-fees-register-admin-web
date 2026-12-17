@@ -98,8 +98,8 @@ Scenario('@functional FeesRegister Admin Console Editor Approved but not live Fe
   I.see(feeObj.feeCode);
   let parsedDate = I.parseDate(feeObj.fromDate);
   I.verifyFeeDetails('notLive',feeObj.feeCode,feeObj.feeKeyword,feeObj.feeKeyword,'divorce','hearing','E2E Testing',
-    feeObj.feeKeyword,'', 'family', 'family court', 'fixed', 'Flat', '120.00', '', parsedDate, '', '', '1', '', '232425',
-    feeObj.memoLineNumber, 'enhanced', 'all', feeObj.feeKeyword, 'online', 'approved', 'Editor User', 'Approver User');
+    feeObj.feeKeyword,'', 'family', 'family court', 'fixed', 'Flat', '120.00', '', parsedDate, '', '1', '', '232425',
+    String(feeObj.memoLineNumber), 'enhanced', 'all', feeObj.feeKeyword, 'online', 'approved', 'Editor User', 'Approver User');
   I.click('Sign out');
 }).retry(CCFRATConstants.retryScenario);
 
