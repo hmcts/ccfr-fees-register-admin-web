@@ -1,0 +1,62 @@
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% set path = currentPath | default('') %}
+{% set roles = user.allInfo.roles if user and user.allInfo else [] %}
+
+{#
+  GOV.UK header with the service name in place of the GOV.UK logo, and the
+  signed-in user's name and Sign out on the right (as in the pre-v6 header).
+  govukHeader always renders the GOV.UK logo and govukGenericHeader has no slot
+  for right-aligned content, so this is the generic header's markup with the
+  'govuk' namespace plus an account area.
+#}
+<div class="govuk-header fee-header">
+  <div class="govuk-header__container govuk-width-container fee-header__container">
+    <div class="govuk-header__logo">
+      <a href="{{ homepage_url | default('https://www.gov.uk') }}" class="govuk-header__homepage-link">
+        <span class="govuk-header__product-name">{{ t('Fee register') }}</span>
+      </a>
+    </div>
+    {% if isLoggedIn %}
+      <div class="fee-header__account">
+        <span class="fee-header__user">{{ user.allInfo.forename }} {{ user.allInfo.surname }}</span>
+        <a class="govuk-link govuk-link--inverse" href="/logout">{{ t('Sign out') }}</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% if isLoggedIn %}
+  {{ govukServiceNavigation({
+    navigationLabel: t('Main navigation'),
+    navigation: [
+      {
+        href: '/admin/V2/all-fees',
+        text: t('Fees'),
+        active: path.startsWith('/admin/v2/all-') or path.startsWith('/admin/v2/fees')
+      },
+      {
+        href: '/admin/V2/draft-fees',
+        text: t('Your Drafts'),
+        active: path.startsWith('/admin/v2/draft')
+      } if isEditor(roles) or isAdmin(roles),
+      {
+        href: '/admin/v2/upload',
+        text: t('Upload fees'),
+        active: path.startsWith('/admin/v2/upload')
+      } if isEditor(roles) or isAdmin(roles),
+      {
+        href: '/admin/V2/pending-approval',
+        text: t('Approvals'),
+        active: path.startsWith('/admin/v2/pending-approval')
+      } if isApprover(roles) and not (isEditor(roles) or isAdmin(roles)),
+      {
+        href: '/admin/V2/reference-data',
+        text: t('Reference Data'),
+        active: path.startsWith('/admin/v2/reference-data'),
+        attributes: { id: 'referenceData' }
+      }
+    ],
+    classes: 'fee-service-navigation'
+  }) }}
+{% endif %}
