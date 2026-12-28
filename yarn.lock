@@ -1938,9 +1938,9 @@ __metadata:
   linkType: hard
 
 "@types/nunjucks@npm:^3.2.2":
-  version: 3.2.2
-  resolution: "@types/nunjucks@npm:3.2.2"
-  checksum: 10/c2895f1a628e7e09b033608e108c40c5007b38ac37ef4ea22de1269f266529174893b03db0f62bdcb042f6b17c53a6773802d069ed2c415fc3eb2a77c7f182c3
+  version: 3.2.7
+  resolution: "@types/nunjucks@npm:3.2.7"
+  checksum: 10/010881bf5bfc7b2e7078704d4ab6f11cd637340ac597dadc6438c6eb6fe6cc5f2240aefa375d55944b6c89b2102c848348a41af2ad70228b3772ca5f4ae04a25
   languageName: node
   linkType: hard
 
@@ -9557,8 +9557,8 @@ __metadata:
   linkType: hard
 
 "nunjucks@npm:^3.2.4":
-  version: 3.2.4
-  resolution: "nunjucks@npm:3.2.4"
+  version: 3.2.5
+  resolution: "nunjucks@npm:3.2.5"
   dependencies:
     a-sync-waterfall: "npm:^1.0.0"
     asap: "npm:^2.0.3"
@@ -9570,7 +9570,7 @@ __metadata:
       optional: true
   bin:
     nunjucks-precompile: bin/precompile
-  checksum: 10/8decb8bb762501aa1a44366acff50ab9d4ff9e57034455e62056b4ac117da40140e1f34f2270c38884f1a5b84b7d97c4afcb2e8c789ddd09f4dcfe71ce7b56bf
+  checksum: 10/ac83b319e96eacb4551795c90b9d989b366fdf674b26b851266b7791b905bed7db3c50498deb963e195dd1df113d8ee808c8bd2aa92b59ddc76e7b7f3e0aeb14
   languageName: node
   linkType: hard
 
